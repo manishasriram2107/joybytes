@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JoyBytes — Digital Gifts</title>
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Nunito:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --pink: #f560eb;
+        --magenta: #a753f7;
+        --blue: #6e7bfb;
+        --bg-dark: #0a0130;
+        --bg-dark2: #12003f;
+        --glass: rgba(255, 255, 255, 0.09);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Nunito", sans-serif;
+        background: linear-gradient(160deg, var(--bg-dark), var(--bg-dark2));
+        color: #fff;
+        overflow-x: hidden;
+      }
+      /* CONTACT SECTION NEW */
+      #contact {
+        padding: 150px 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .contact-panel {
+        width: 90%;
+        max-width: 700px;
+        padding: 45px 40px;
+
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(18px);
+
+        border-radius: 24px;
+        text-align: center;
+
+        border: double 2px transparent;
+        background-image: linear-gradient(
+            rgba(32, 0, 70, 0.35),
+            rgba(32, 0, 70, 0.35)
+          ),
+          linear-gradient(90deg, var(--pink), var(--magenta), var(--blue));
+        background-clip: padding-box, border-box;
+
+        box-shadow: 0 0 55px rgba(165, 83, 247, 0.4),
+          0 0 100px rgba(110, 123, 251, 0.25);
+        animation: float-soft 8s ease-in-out infinite;
+      }
+
+      .contact-panel h2 {
+        font-size: 32px;
+        margin-bottom: 10px;
+      }
+
+      .contact-sub {
+        font-size: 15px;
+        opacity: 0.85;
+        margin-bottom: 28px;
+      }
+
+      .contact-form {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .contact-form input,
+      .contact-form textarea {
+        width: 100%;
+        max-width: 550px;
+        background: rgba(255, 255, 255, 0.13);
+        color: #fff;
+
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 14px 16px;
+        border-radius: 12px;
+        font-size: 15px;
+
+        backdrop-filter: blur(4px);
+      }
+
+      .contact-form input::placeholder,
+      .contact-form textarea::placeholder {
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      .contact-form textarea {
+        resize: none;
+      }
+
+      /* Cursor Glow */
+      body::before {
+        content: "";
+        position: fixed;
+        width: 100px;
+        height: 100px;
+        border-radius: 40%;
+        background: radial-gradient(
+          circle,
+          rgba(165, 83, 247, 0.3),
+          transparent
+        );
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+        z-index: -1;
+        left: var(--x);
+        top: var(--y);
+        transition: 0.08s linear;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: "Quicksand", sans-serif;
+      }
+
+      /* NAVBAR */
+      nav {
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 999;
+
+        background: rgba(255, 255, 255, 0.06);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+
+        padding: 12px 28px;
+        border-radius: 50px;
+
+        display: flex;
+        gap: 24px;
+
+        box-shadow: 0 0 25px rgba(165, 83, 247, 0.4);
+      }
+
+      nav.shrink {
+        padding: 8px 22px;
+        background: rgba(255, 255, 255, 0.04);
+        transform: scale(0.92) translateX(-50%);
+      }
+
+      nav a {
+        color: #fff;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        opacity: 0.9;
+      }
+
+      nav a:hover {
+        opacity: 1;
+      }
+
+      /* HERO SECTION */
+      .hero {
+        min-height: 100vh;
+        padding-top: 160px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        position: relative;
+      }
+
+      /* Floating Sparkles */
+      .sparkle {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        background: var(--pink);
+        border-radius: 50%;
+        opacity: 0.6;
+        animation: sparkleFloat 6s ease-in-out infinite;
+        filter: blur(2px);
+      }
+
+      @keyframes sparkleFloat {
+        0% {
+          transform: translateY(0);
+          opacity: 0.4;
+        }
+        50% {
+          transform: translateY(-25px);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(0);
+          opacity: 0.4;
+        }
+      }
+
+      /* HERO PANEL FIXED */
+      .hero-panel {
+        max-width: 1000px;
+        max-height: 750px;
+        padding: 55px 45px;
+        border-radius: 28px;
+
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(22px);
+
+        border: double 2px transparent;
+        background-image: linear-gradient(
+            rgba(32, 0, 70, 0.35),
+            rgba(32, 0, 70, 0.35)
+          ),
+          linear-gradient(90deg, var(--pink), var(--magenta), var(--blue));
+        background-clip: padding-box, border-box;
+
+        box-shadow: 0 0 60px rgba(165, 83, 247, 0.4),
+          0 0 120px rgba(110, 123, 251, 0.25);
+
+        animation: float-soft 8s ease-in-out infinite;
+      }
+
+      @keyframes float-soft {
+        0% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-12px);
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+
+      .hero-panel .title {
+        font-size: 42px;
+        margin-top: 10px;
+        margin-bottom: 18px;
+
+        background: linear-gradient(
+          90deg,
+          var(--pink),
+          var(--magenta),
+          var(--blue)
+        );
+        -webkit-background-clip: text;
+        color: transparent;
+
+        text-shadow: 0 0 25px rgba(165, 83, 247, 0.55);
+      }
+
+      .kicker {
+        font-size: 15px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        opacity: 0.9;
+      }
+
+      .lead {
+        font-size: 19px;
+        opacity: 0.9;
+        margin-bottom: 26px;
+        line-height: 1.6;
+      }
+
+      .hero-cta {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 10px;
+      }
+
+      .btn-lg {
+        padding: 12px 24px;
+        border-radius: 12px;
+        font-size: 15px;
+        cursor: pointer;
+        border: none;
+        font-weight: 700;
+        transition: 0.3s ease;
+      }
+
+      .btn-primary {
+        background: linear-gradient(90deg, var(--pink), var(--magenta));
+        color: white;
+        box-shadow: 0 0 12px rgba(245, 96, 235, 0.6);
+      }
+
+      .btn-order {
+        background: linear-gradient(90deg, var(--blue), var(--magenta));
+        color: white;
+        box-shadow: 0 0 12px rgba(110, 123, 251, 0.6);
+      }
+
+      .btn-lg:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 0 18px rgba(245, 96, 235, 0.7);
+      }
+
+      /* GIFTS / PRICING / CONTACT (unchanged content) */
+      section {
+        padding: 140px 0;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: auto;
+      }
+
+      h2 {
+        font-size: 32px;
+        text-align: center;
+        margin-bottom: 50px;
+      }
+
+      .gift-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        gap: 24px;
+      }
+
+      .gift-card {
+        background: rgba(255, 255, 255, 0.07);
+        padding: 22px;
+        border-radius: 18px;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        transition: 0.3s ease;
+      }
+
+      .gift-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 0 28px rgba(165, 83, 247, 0.35);
+      }
+
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        gap: 28px;
+      }
+
+      .price-box {
+        padding: 30px;
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 20px;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .contact-box {
+        background: rgba(255, 255, 255, 0.06);
+        padding: 40px;
+        border-radius: 20px;
+        text-align: center;
+        max-width: 700px;
+        margin: auto;
+      }
+
+      input,
+      textarea {
+        width: 80%;
+        padding: 12px;
+        border-radius: 10px;
+        border: none;
+        margin-bottom: 12px;
+      }
+
+      footer {
+        padding: 20px;
+        text-align: center;
+        opacity: 0.8;
+      }
+
+      .neon-divider {
+        height: 2px;
+        width: 80%;
+        margin: 60px auto;
+        background: linear-gradient(
+          90deg,
+          var(--pink),
+          var(--magenta),
+          var(--blue)
+        );
+        opacity: 0.5;
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+
+  <!-- JS -->
+  <script>
+    window.addEventListener("scroll", () => {
+      document
+        .querySelector("nav")
+        .classList.toggle("shrink", window.scrollY > 40);
+    });
+
+    // Mouse glow
+    document.addEventListener("mousemove", (e) => {
+      document.body.style.setProperty("--x", e.clientX + "px");
+      document.body.style.setProperty("--y", e.clientY + "px");
+    });
+  </script>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav>
+      <a href="#hero">Home</a>
+      <a href="#gifts">Gifts</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero" id="hero">
+      <span class="sparkle" style="top: 20%; left: 30%"></span>
+      <span class="sparkle" style="top: 60%; left: 70%"></span>
+      <span class="sparkle" style="top: 40%; left: 50%"></span>
+
+      <div class="hero-panel">
+        <div class="kicker">Digital • Aesthetic • Gen-Z</div>
+        <h1 class="title">Welcome to JoyBytes — Digital Gifts</h1>
+        <p class="lead">
+          Emotions made digital. Memories that never fade. Send warmth and
+          lifetime keepsakes — instantly.
+        </p>
+
+        <div class="hero-cta">
+          <button
+            class="btn-lg btn-primary"
+            onclick="document.querySelector('#gifts').scrollIntoView({behavior:'smooth'})"
+          >
+            View Gifts
+          </button>
+
+          <button
+            class="btn-lg btn-order"
+            onclick="document.querySelector('#contact').scrollIntoView({behavior:'smooth'})"
+          >
+            Order Now
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- GIFTS SECTION -->
+    <section id="gifts">
+      <div class="container">
+        <h2>Our Digital Gifts</h2>
+
+        <div class="gift-grid">
+          <div class="gift-card">
+            <h3>💌Love Letter</h3>
+            <p>A custom digital Love Letters</p>
+          </div>
+
+          <div class="gift-card">
+            <h3>🎨 AI Couple Portraits</h3>
+            <p>Customized portrait.</p>
+          </div>
+
+          <div class="gift-card">
+            <h3>📘 Digital Albums</h3>
+            <p>Memories stored beautifully.</p>
+          </div>
+
+          <div class="gift-card">
+            <h3>🌐 Surprise Webpages</h3>
+            <p>Interactive mini-sites in your aesthetic.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="neon-divider"></div>
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <div class="container">
+        <h2>Pricing</h2>
+
+        <div class="pricing-grid">
+          <div class="price-box">
+            <h3>Basic – ₹199</h3>
+            <p>1 Digital Gift</p>
+          </div>
+
+          <div class="price-box">
+            <h3>Standard – ₹299</h3>
+            <p>Any 2 Gifts</p>
+          </div>
+
+          <div class="price-box">
+            <h3>Premium – ₹449</h3>
+            <p>Any 3 Gifts Included</p>
+          </div>
+
+          <div class="price-box">
+            <h3>Custom Made – ₹549</h3>
+            <p>All Gifts Included</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="neon-divider"></div>
+
+    <section id="contact">
+      <div class="contact-panel">
+        <h2>Contact Us</h2>
+        <p class="contact-sub">
+          Have a question or want to order a custom digital gift? Send us a
+          message!
+        </p>
+
+        <form onsubmit="sendMail(event)" class="contact-form">
+          <input type="text" id="name" placeholder="Your Name" required />
+          <input type="email" id="email" placeholder="Your Email" required />
+          <textarea
+            id="message"
+            rows="4"
+            placeholder="Your Message"
+            required
+          ></textarea>
+
+          <button class="btn-lg btn-primary" type="submit">Send Message</button>
+        </form>
+      </div>
+    </section>
+
+    <script>
+      async function sendMail(e) {
+        e.preventDefault();
+
+        const data = {
+          name: document.getElementById("name").value,
+          email: document.getElementById("email").value,
+          message: document.getElementById("message").value,
+        };
+
+        const res = await fetch("http://localhost:5000/send-mail", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
+
+        const msg = await res.json();
+        alert(msg.msg);
+      }
+    </script>
+
+    <div class="neon-divider"></div>
+
+    <footer>Made with 💜 by JoyBytes</footer>
+  </body>
+</html>
